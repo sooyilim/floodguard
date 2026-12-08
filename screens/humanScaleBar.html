@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Flood Water Level Measurement</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 20px;
+        background: #f0f8ff;
+      }
+      h1 {
+        color: #005577;
+      }
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        margin-top: 20px;
+      }
+      .human {
+        width: 100px;
+        height: 400px;
+        background: linear-gradient(to top, #ccc, #eee);
+        border: 2px solid #333;
+        border-radius: 20px;
+        position: relative;
+      }
+      .water {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background: rgba(0, 100, 255, 0.6);
+        border-radius: 0 0 20px 20px;
+      }
+      #result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      label,
+      input,
+      select,
+      button {
+        margin: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Flood Water Level Measurement</h1>
+    <p>Enter your height and select where the water reaches on your body.</p>
+
+    <div>
+      <label>Your Height (cm): </label>
+      <input type="number" id="heightInput" value="170" min="100" max="220" />
+    </div>
+
+    <div>
+      <label>Water reaches: </label>
+      <select id="positionSelect">
+        <option value="0.25">Knee</option>
+        <option value="0.5">Waist</option>
+        <option value="0.75">Chest</option>
+        <option value="1">Head</option>
+      </select>
+    </div>
+
+    <button onclick="calculate()">Measure Water Level</button>
+
+    <div class="container">
+      <div class="human">
+        <div class="water" id="waterDiv"></div>
+      </div>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+      function calculate() {
+        const height = document.getElementById("heightInput").value;
+        const position = document.getElementById("positionSelect").value;
+
+        const waterHeight = height * position;
+        const humanHeightPx = 400; // 人体图像高度(px)
+        const ratio = humanHeightPx / height;
+        const waterPx = waterHeight * ratio;
+
+        const waterDiv = document.getElementById("waterDiv");
+        waterDiv.style.height = waterPx + "px";
+
+        let status = "";
+        if (position <= 0.25) {
+          status = "Normal - Low Risk";
+        } else if (position <= 0.5) {
+          status = "Alert - Medium Risk";
+        } else if (position <= 0.75) {
+          status = "Critical - High Risk!";
+        } else {
+          status = "Danger! Life-threatening water level!";
+        }
+
+        document.getElementById(
+          "result"
+        ).innerText = `Estimated water depth: ${Math.round(
+          waterHeight
+        )} cm → ${status}`;
+      }
+    </script>
+  </body>
+</html>
