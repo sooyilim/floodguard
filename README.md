@@ -57,12 +57,17 @@ cp .env.example .env    # then fill in your own keys
 npx expo start
 ```
 
-The emergency contacts server:
+The emergency contacts server runs on port 3002:
 
 ```bash
 cd server
 npm install
 node --env-file=../.env server.js
 ```
+
+Before you try it on a phone:
+
+- **Server address:** the Emergency screen calls the server at a fixed IP address. Change `serverIP` in `screens/Emergency.js` to your computer's IP address, with the phone on the same Wi-Fi.
+- **Data:** a new Firebase project starts empty, so the app shows no flood areas, reports or relief centers until data is added; the screenshots above show it with test data. To load the emergency contacts, run `node --env-file=../.env config/addData.js` inside `server/` (it signs in with `SEED_EMAIL` and `SEED_PASSWORD`).
 
 No keys are stored in this repository; they are read from `.env`, which git ignores.
