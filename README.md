@@ -1,18 +1,41 @@
+<p align="center">
+  <img src="assets/logoRemoveBg.png" alt="FloodGuard logo" width="180">
+</p>
+
 # FloodGuard – Geo-based Flood Monitoring App
 
-Final Year Project, Bachelor of Information Systems (Honours), Universiti Tunku Abdul Rahman (UTAR), 2025.
+Final Year Project, Bachelor of Information Systems (Honours) Business Information Systems, Universiti Tunku Abdul Rahman (UTAR), 2025. Report title: *Flood Management System: Geo-based Information and Monitoring Module*.
 
-FloodGuard is a cross-platform (Android/iOS) mobile app for crowdsourced flood reports, flood vulnerability assessment and relief-center coordination. It was built as an academic project and was not released to app stores.
+FloodGuard is a cross-platform (Android/iOS) mobile app for flood monitoring, community flood reporting and relief-center coordination. Its main idea is automatic relief-center assignment: every resident gets a risk score, and residents are assigned to nearby relief centers by risk, distance and free capacity, instead of searching for a center themselves.
+
+It was built and tested as an academic project and was not released to app stores.
+
+## Screenshots
+
+| Home | Flood risk map | Risk score | Weather |
+| :-: | :-: | :-: | :-: |
+| <img src="docs/screenshots/home.png" width="190" alt="Home screen with risk score, weather and active flood areas"> | <img src="docs/screenshots/flood-map.png" width="190" alt="Flood risk map with flood areas and relief centers"> | <img src="docs/screenshots/risk-score.png" width="190" alt="Risk score calculation"> | <img src="docs/screenshots/weather.png" width="190" alt="3-day weather forecast"> |
+
+| Report a flood | Water level by body height | Relief center | Command center dashboard |
+| :-: | :-: | :-: | :-: |
+| <img src="docs/screenshots/report-flood.png" width="190" alt="Flood report form"> | <img src="docs/screenshots/water-level.png" width="190" alt="Human-scale water level measurement"> | <img src="docs/screenshots/relief-center.png" width="190" alt="Assigned relief center with directions and I'm on the way button"> | <img src="docs/screenshots/admin-dashboard.png" width="190" alt="Flood summary dashboard with charts"> |
+
+## User roles
+
+- **Residents** see flood areas and their own risk score, report floods, follow the community feed, and get assigned to a relief center.
+- **Relief center staff** see the residents assigned to their center, confirm arrivals, and update their center's details and capacity.
+- **Command center admins** review and approve or reject flood reports before they reach the community feed, and watch a flood summary dashboard plus resident and relief-center information.
 
 ## Features
 
-- **Flood reports:** residents post flood reports with photos; reports are validated, scored for severity and aggregated into locality-level risk.
-- **Maps and alerts:** GPS location tracking shows flood zones on a map and sends a local notification when the user is within 5 km of a flood area.
-- **Personal risk score:** combines health, mobility, housing and flood exposure into one score per user.
-- **Relief centers:** users are assigned to relief centers by distance, center capacity and risk score, so higher-risk users get places first.
-- **Real-time updates:** reports, notifications and relief-center data update live through Cloud Firestore and Firebase Realtime Database listeners.
-- **Weather and emergency contacts:** a 3-day forecast for the user's location, and emergency contacts by state and city.
-- **Admin dashboard:** report review and relief-center management.
+- **Flood reports:** residents submit a report with photos, coverage area, water level and location (current GPS or picked on a map). An admin approves it before it is published; other users can comment on and support published reports.
+- **Human-scale water level:** users enter their height and choose where the water reaches on their body (knee, waist, chest or head), which turns into a water depth estimate.
+- **Risk score:** risk = 0.3 × personal priority + 0.4 × local flood severity + 0.3 × exposure. Personal priority comes from age, health, mobility and housing; exposure comes from the distance to the nearest flood area.
+- **Maps and alerts:** GPS location updates every 5 minutes or 100 m; the map shows flood areas and relief centers; a local notification fires when the user is within 5 km of a flood area.
+- **Relief-center assignment:** nearby centers (within 20 km) are sorted by distance. Free places are the capacity minus residents on the way or already arrived; higher-risk residents keep the places and the rest move to the next center. Residents tap "I'm on the way", and staff mark them as arrived.
+- **Directions and emergency contacts:** route guidance and call buttons for each relief center, plus emergency contacts by category, state and city.
+- **Real-time updates:** reports, notifications and relief-center status update live through Cloud Firestore and Firebase Realtime Database listeners.
+- **Weather:** current conditions, a 3-day forecast and an hourly forecast for the user's location.
 
 ## Tech stack
 
